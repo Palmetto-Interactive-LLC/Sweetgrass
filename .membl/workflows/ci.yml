@@ -1,6 +1,4 @@
-# Native Membl workflow (v1). Live execution today uses .github/workflows/*
-# until MEMBL-421 lands and the control plane dispatches Check Runs from this
-# file. Keep job id `ci` so the required context stays `CI / ci`.
+# Keep job id `ci` for the protected CI / ci context.
 version: 1
 name: CI
 
@@ -35,8 +33,28 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Run make ci
-        run: make ci
+      - name: Install the locked frontend dependencies and run make ci
+        run: |
+          set -eu
+          # The native runner may default to the distro Node and system ESLint.
+          if [ "$(node --version || true)" != v24.23.0 ]; then
+            case "$(uname -m)" in
+              x86_64) arch=x64; checksum=2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369 ;;
+              aarch64|arm64) arch=arm64; checksum=2887a787e600588c0bac69748f8544b5627aff1e6957634225e6f59940297d7b ;;
+              *) exit 1 ;;
+            esac
+            tools="$(mktemp -d)"
+            curl --proto '=https' --tlsv1.2 --retry 3 -fsS "https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-$arch.tar.xz" -o "$tools/node.tar.xz"
+            echo "$checksum  $tools/node.tar.xz" | sha256sum --check -
+            tar -xJf "$tools/node.tar.xz" -C "$tools" --strip-components=1
+            export PATH="$tools/bin:$PATH"
+          fi
+          if [ -x /opt/rust/cargo/bin/rustup ]; then
+            export CARGO_HOME=/opt/rust/cargo RUSTUP_HOME=/opt/rust/rustup
+            export PATH="$CARGO_HOME/bin:$PATH"
+          fi
+          npm ci --ignore-scripts
+          make ci
 
   # Required check name: CI / ci (gate aggregates base-checks; no soft skip).
   ci:
