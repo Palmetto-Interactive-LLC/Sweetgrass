@@ -35,6 +35,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Install Node dependencies
+        run: npm ci
       - name: Run make ci
         run: make ci
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # install-agents-snippet.sh — wire Sweetgrass knowledge capture into a
-# project's AGENTS.md and CLAUDE.md.
+# project's AGENTS.md.
 #
 # Those files are user-specific (gitignored) in beads orchestration projects,
 # so the canonical snippet lives in docs/agents-snippet.md and this script
@@ -12,7 +12,7 @@
 #
 # Idempotent: replaces an existing SWEETGRASS KNOWLEDGE CAPTURE block
 # (matched by its BEGIN/END markers) or appends one; creates
-# AGENTS.md/CLAUDE.md if missing.
+# AGENTS.md if missing.
 
 set -euo pipefail
 
@@ -37,7 +37,7 @@ SNIPPET="$(awk -v b="$BEGIN_MARKER" -v e="$END_MARKER" '
 
 [[ -n "$SNIPPET" ]] || { echo "no marker block found in $SNIPPET_SRC" >&2; exit 1; }
 
-for name in AGENTS.md CLAUDE.md; do
+for name in AGENTS.md; do
   file="$TARGET_ROOT/$name"
 
   existing=""
