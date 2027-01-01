@@ -404,12 +404,12 @@ export interface KvMemory {
 // ============================================================================
 
 /**
- * Supported model names for Claude agents
+ * Supported model tier names for workspace agents
  */
 export type AgentModel = "opus" | "sonnet" | "haiku";
 
 /**
- * An agent definition from .claude/agents/*.md
+ * An agent definition from .agents/agents/*.md
  */
 export interface Agent {
   /** Filename of the agent markdown file (e.g. "reviewer.md") */

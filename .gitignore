@@ -46,12 +46,10 @@ next-env.d.ts
 .beads/
 .agents/
 .codex/
-.claude/
 .history/
 .playwright-mcp/
 .designs/
 AGENTS.md
-CLAUDE.md
 HANDOFF.md
 agentform/
 
@@ -66,6 +64,3 @@ test-*.txt
 Vent
 
 # Agentifind generated files
-.claude/codebase.json
-.claude/CODEBASE.md
-.claude/.agentifind-checksum
