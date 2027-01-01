@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Hook for loading and managing agent definitions (.claude/agents/*.md).
+ * Hook for loading and managing agent definitions (.agents/agents/*.md).
  *
  * Fetches from GET /api/agents and provides update capabilities.
  */
