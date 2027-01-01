@@ -1,6 +1,6 @@
 //! Agent API route handlers.
 //!
-//! Provides endpoints for listing and updating `.claude/agents/*.md` files.
+//! Provides endpoints for listing and updating `.agents/agents/*.md` files.
 //! Each agent file uses YAML frontmatter with fields: name, description, model,
 //! and tools.
 
@@ -79,7 +79,7 @@ pub struct UpdateAgentBody {
 
 /// Build the path to the agents directory.
 fn agents_dir(project_path: &Path) -> PathBuf {
-    project_path.join(".claude").join("agents")
+    project_path.join(".agents").join("agents")
 }
 
 /// Fix bare `*` in YAML tools field so serde_yaml can parse it.
@@ -216,7 +216,7 @@ fn validate_agent_filename(filename: &str) -> Result<(), String> {
 
 /// GET /api/agents?path={project_path}
 ///
-/// Lists all agent files from `.claude/agents/` within the given project path.
+/// Lists all agent files from `.agents/agents/` within the given project path.
 /// Parses YAML frontmatter and extracts agent metadata including nickname.
 pub async fn list_agents(Query(params): Query<AgentParams>) -> impl IntoResponse {
     let project_path = PathBuf::from(&params.path);
@@ -571,7 +571,7 @@ mod tests {
     fn test_agents_dir() {
         let project = PathBuf::from("/home/user/project");
         let dir = agents_dir(&project);
-        assert_eq!(dir, PathBuf::from("/home/user/project/.claude/agents"));
+        assert_eq!(dir, PathBuf::from("/home/user/project/.agents/agents"));
     }
 
     #[test]

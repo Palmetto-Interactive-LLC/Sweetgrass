@@ -41,7 +41,7 @@ The original project provided a focused Kanban experience for Beads. Sweetgrass 
 - **Epic support** - Group related tasks, show visual progress, list subtasks, and close epics when their children are complete.
 - **Related tasks** - Display bidirectional "see also" links created through `bd dep relate`.
 - **Beads memory panel** - Browse, search, edit, and archive project knowledge stored in `.beads/memory/knowledge.jsonl`.
-- **Agents panel** - Inspect and edit `.claude/agents/*.md` definitions from the UI.
+- **Agents panel** - Inspect and edit `.agents/agents/*.md` definitions from the UI.
 - **Real-time sync** - Watch Beads files on disk and update the board as project state changes.
 - **Search and filters** - Use the floating toolbar for text search, task type, status, owner, today mode, and project tags.
 - **Single-binary deployment** - Build the frontend and Rust backend into one production server.
@@ -108,11 +108,11 @@ Open `http://localhost:3007` and add a directory that contains a `.beads/` folde
 
 ### Beads Memory
 
-Sweetgrass can edit Beads project memory stored in `.beads/memory/knowledge.jsonl`. Agents can write entries through the stable capture API documented in [docs/memory-api.md](docs/memory-api.md), and the ready-made [AGENTS.md/CLAUDE.md snippet](docs/agents-snippet.md) shows how to add the API contract to a project.
+Sweetgrass can edit Beads project memory stored in `.beads/memory/knowledge.jsonl`. Agents can write entries through the stable capture API documented in [docs/memory-api.md](docs/memory-api.md), and the ready-made [AGENTS.md snippet](docs/agents-snippet.md) shows how to add the API contract to a project.
 
 ### Agents
 
-The Agents panel reads local `.claude/agents/*.md` definitions, displays model/tool metadata, and writes updates back to each agent file. It is intended for local developer workspaces; do not commit private agent definitions unless they are intentionally public.
+The Agents panel reads local `.agents/agents/*.md` definitions, displays model/tool metadata, and writes updates back to each agent file. It is intended for local developer workspaces; do not commit private agent definitions unless they are intentionally public.
 
 ## Development
 

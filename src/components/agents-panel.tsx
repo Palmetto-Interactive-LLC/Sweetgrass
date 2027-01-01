@@ -352,7 +352,7 @@ export function AgentsPanel({
                 />
                 <p className="text-sm text-zinc-500">No agents configured</p>
                 <p className="text-xs text-zinc-600 mt-1">
-                  Add agent files to .claude/agents/ to get started
+                  Add agent files to .agents/agents/ to get started
                 </p>
               </div>
             ) : (

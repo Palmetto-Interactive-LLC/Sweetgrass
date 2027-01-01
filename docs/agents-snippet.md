@@ -1,6 +1,6 @@
-# AGENTS.md / CLAUDE.md snippet — Sweetgrass knowledge capture
+# AGENTS.md snippet — Sweetgrass knowledge capture
 
-`AGENTS.md` and `CLAUDE.md` are user-specific (gitignored) in beads
+`AGENTS.md` is user-specific (gitignored) in beads
 orchestration projects, so this snippet ships here as a tracked template.
 Install it into a project's agent instruction files with:
 
@@ -9,7 +9,7 @@ scripts/install-agents-snippet.sh [target-project-root]
 ```
 
 The installer is idempotent: it replaces an existing block (matched by the
-markers below) or appends one, creating `AGENTS.md`/`CLAUDE.md` if missing.
+markers below) or appends one, creating `AGENTS.md` if missing.
 Everything between the BEGIN/END markers below is the paste-ready snippet.
 
 <!-- BEGIN SWEETGRASS KNOWLEDGE CAPTURE v:1 -->
@@ -40,7 +40,7 @@ Rules:
 - `type`: `learned` for reusable lessons, conventions, and gotchas;
   `investigation` for root-cause findings from debugging or research.
 - `source`: always identify yourself (e.g. `rust-supervisor`,
-  `orchestrator`, `claude-code`). Never leave the default.
+  `orchestrator`, `codex`). Never leave the default.
 - `bead`: set to the bead id you are working, when applicable.
 - Keep `content` self-contained: what you learned and why it matters,
   understandable without the surrounding conversation.
