@@ -28,7 +28,7 @@ The default branch and the latest GitHub Release are supported.
 
 - Do not commit populated `.env` files, private keys, tokens, API keys, or
   generated credentials.
-- Keep Beads project data, `.claude/` agent definitions, local screenshots,
+- Keep Beads project data, `.agents/` agent definitions, local screenshots,
   editor history, and handoff notes out of the public repository unless they
   are intentionally sanitized examples.
 - Keep workflows least-privileged and pin third-party GitHub Actions by commit
