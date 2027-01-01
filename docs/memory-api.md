@@ -84,7 +84,7 @@ Not part of the capture contract, but useful for recall before implementing:
 
 ## Wiring agents up
 
-`AGENTS.md` / `CLAUDE.md` are user-specific (gitignored) in beads
+`AGENTS.md` is user-specific (gitignored) in beads
 orchestration projects, so the canonical snippet ships as
 [`docs/agents-snippet.md`](agents-snippet.md). Install it into a project's
 agent instruction files with:

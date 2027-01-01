@@ -143,15 +143,7 @@ export default function ProjectsPage() {
           Manage Your Beads Projects
         </h1>
         <p className="text-center text-zinc-400 text-sm mb-8">
-          Highly recommended to use with the{" "}
-          <a
-            href="https://github.com/AvivK5498/Claude-Code-Beads-Orchestration"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-400 hover:text-blue-300 underline"
-          >
-            Beads Orchestration Skill
-          </a>
+          Visual developer workspace for Beads CLI projects.
         </p>
 
         <div className="w-full max-w-[1200px]">
